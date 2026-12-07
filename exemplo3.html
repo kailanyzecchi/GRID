@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo - 3 Areas nomeadas  </title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0; padding: 24px; font-family: Arial, Helvetica,
+            sans-serif; color: #222;
+        }
+        header{
+            grid-area: topo;
+            background: #cc00ff;
+            color: white;
+        }
+          nav{
+            grid-area: menu;
+            background: #ff0077;
+            color: white;
+        }
+          main{
+            grid-area: conteudo;
+            background: #ff0037;
+            color: white;
+        }
+          aside{
+            grid-area: anuncio;
+            background: #00eeff;
+            color: white;
+        }
+        footer{
+            grid-area: rodape;
+            background: #67a9ff;
+            color: white;
+        }
+        .pagina{
+            min-height: 100vh;
+            display:grid;
+            grid-template-columns: 220px 1fr 220px;   
+            grid-template-rows: auto 1fr auto; 
+            grid-template-areas: 
+                "topo   topo    topo"
+                "menu   conteudo    anuncio"
+                "rodape rodape  rodape";   
+            gap: 8px;
+        }
+        .pagina > * {
+            padding: 16px;
+        }
+        @media(max-width: 768px){
+            .pagina{ grid-template-columns: 1fr;
+            grid-auto-rows: auto auto 1fr auto auto;
+            grid-template-areas: "topo"
+            "menu"
+            "conteudo"
+            "anuncio"
+            "rodape";
+            }
+           
+        }
+        
+
+
+    </style>
+</head>
+<body>
+    <div class="pagina">
+        <header>Topo</header>
+        <nav>Menu</nav>
+        <main>Conteúdo - diminua a janela até 768 px e as áreas reorganizadas </main>
+        <aside>Anuncio</aside>
+        <footer>Rodapé</footer>
+    </div>
+</body>
+</html>
